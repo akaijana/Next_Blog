@@ -1,6 +1,7 @@
 'use client'
 import { assets, blog_data } from '@/assets/assets'
 import Footer from '@/components/Footer'
+import axios from 'axios'
 import Image from 'next/image'
 import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
@@ -11,15 +12,25 @@ const page = ({ params }) => {
 
     const [data, setData] = useState(null)
 
-    const fetchblogData = () => {
-        for (let i = 0; i < blog_data.length; i++) {
-            if (Number(id) === blog_data[i].id) {
-                setData(blog_data[i])
-                console.log(blog_data[i])
-                break;
+    const fetchblogData = async () => {
+        // for (let i = 0; i < blog_data.length; i++) {
+        //     if (Number(id) === blog_data[i].id) {
+        //         setData(blog_data[i])
+        //         console.log(blog_data[i])
+        //         break;
+        //     }
+        // }
+
+        const response = await axios.get('/api/blog',{
+
+            params:{
+                id
             }
+        })
+
+            setData(response.data)
         }
-    }
+    
 
     useEffect(() => {
         fetchblogData()
@@ -41,7 +52,7 @@ const page = ({ params }) => {
 
             <div className='text-center my-24'>
                 <h1 className='text-2xl sm:text-5xl font-semibold max-w-175px mx-auto'>{data.title}</h1>
-                <Image src={data.author_img} width={60} height={60} alt='' className='mx-auto mt-6 border border-white rounded-full' />
+                <Image src={data.authorImg} width={60} height={60} alt='' className='mx-auto mt-6 border border-white rounded-full' />
                 <p className='mt-1 pb-2 text-lg max-w-185px mx-auto '>{data.author}</p>
             </div>
         </div>
